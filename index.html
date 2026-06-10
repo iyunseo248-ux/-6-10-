@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>학교 생활 도우미</title>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<button id="darkBtn" onclick="toggleDarkMode()">
+🌙 다크모드
+</button>
+
+<!-- 홈 -->
+
+<section id="homePage">
+
+<div class="today-card">
+
+<h2>📚 오늘 공부</h2>
+
+<h1 id="todayStudy">0시간 0분</h1>
+
+<p id="streak">
+🔥 0일 연속 공부 중
+</p>
+
+<hr>
+
+<h3>📝 오늘 과제</h3>
+
+<ul id="todayTasks"></ul>
+
+<hr>
+
+<h3>🏆 학습 현황</h3>
+
+<p id="bestSubject">
+가장 많이 공부한 과목 : 없음
+</p>
+
+<p id="taskCount">
+완료한 과제 : 0개
+</p>
+
+<p id="badge">
+🎯 목표 미달성
+</p>
+
+</div>
+
+</section>
+
+<!-- 과제 -->
+
+<section id="taskPage" class="hidden">
+
+<div class="box">
+
+<h3>📝 과제 입력</h3>
+
+<input
+type="text"
+id="task"
+placeholder="과제 내용">
+
+<input
+type="date"
+id="deadline">
+
+<select id="importance">
+
+<option value="1">
+낮음 🟢
+</option>
+
+<option value="2">
+보통 🟡
+</option>
+
+<option value="3">
+높음 🔴
+</option>
+
+</select>
+
+<button onclick="addTask()">
+추가
+</button>
+
+</div>
+
+<div class="box">
+
+<h3>📋 과제 목록</h3>
+
+<ul id="taskList"></ul>
+
+</div>
+
+</section>
+
+<!-- 공부 -->
+
+<section id="studyPage" class="hidden">
+
+<div class="box">
+
+<h3>⏱ 공부 기록</h3>
+
+<input
+type="text"
+id="subject"
+placeholder="과목">
+
+<div class="time-input">
+
+<input
+type="number"
+id="hour"
+placeholder="시간">
+
+<input
+type="number"
+id="minute"
+placeholder="분">
+
+</div>
+
+<input
+type="date"
+id="studyDate">
+
+<button onclick="addStudy()">
+추가
+</button>
+
+<ul id="studyList"></ul>
+
+<hr>
+
+<h4 id="totalTime">
+총 공부 시간 : 0시간 0분
+</h4>
+
+<h4>📊 과목별 총합</h4>
+
+<ul id="summaryList"></ul>
+
+<hr>
+
+<h3>🎯 목표 공부시간</h3>
+
+<input
+type="number"
+id="goalHour"
+placeholder="목표 시간">
+
+<input
+type="number"
+id="goalMinute"
+placeholder="목표 분">
+
+<button onclick="calculateGoal()">
+달성률 확인
+</button>
+
+<h4 id="goalResult">
+달성률 : 0%
+</h4>
+
+<div class="progress">
+
+<div id="progressBar"></div>
+
+</div>
+
+<hr>
+
+<h3>📈 과목 순위</h3>
+
+<ul id="rankList"></ul>
+
+<hr>
+
+<h3>📊 이번 주 공부 분석</h3>
+
+<button onclick="analyzeWeek()">
+분석 보기
+</button>
+
+<ul id="weekAnalysis"></ul>
+
+</div>
+
+<div class="box">
+
+<h3>⏲ 타이머</h3>
+
+<button onclick="startTimer()">
+시작
+</button>
+
+<button onclick="stopTimer()">
+정지
+</button>
+
+<h2 id="timer">
+0시간 0분 0초
+</h2>
+
+</div>
+
+</section>
+
+<!-- 캘린더 -->
+
+<section id="calendarPage" class="hidden">
+
+<div class="box">
+
+<h3>📅 날짜별 조회</h3>
+
+<input
+type="date"
+id="calendarDate">
+
+<button onclick="showTasksByDate()">
+조회
+</button>
+
+<ul id="calendarList"></ul>
+
+</div>
+
+<div class="box">
+
+<h3>📚 공부 기록 조회</h3>
+
+<input
+type="date"
+id="searchDate">
+
+<button onclick="searchStudy()">
+조회
+</button>
+
+<ul id="searchResult"></ul>
+
+</div>
+
+</section>
+
+<!-- 하단 네비게이션 -->
+
+<nav class="bottom-nav">
+
+<button onclick="showPage('homePage')">
+🏠 홈
+</button>
+
+<button onclick="showPage('taskPage')">
+📝 과제
+</button>
+
+<button onclick="showPage('studyPage')">
+📚 공부
+</button>
+
+<button onclick="showPage('calendarPage')">
+📅 캘린더
+</button>
+
+</nav>
+
+<script src="script.js"></script>
+
+</body>
+</html>
